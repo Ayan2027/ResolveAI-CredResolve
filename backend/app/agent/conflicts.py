@@ -40,7 +40,8 @@ def parse(statement: str) -> dict:
             "frequency": next((f for f in FREQ if f in t), None),
             "format": next((f for f in FORMATS if re.search(rf"\b{f}\b", t)), None),
             "exclusive": bool(re.search(r"\bonly\b|\bmust be\b|\bexactly\b", t)),
-            "numbers": [float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\b", t)]}
+            "numbers": [float(x) for x in re.findall(r"\b(\d+(?:\.\d+)?)\b", t)],
+            "clock": nlu.parse_clock_time(statement)}
 
 
 def compare(a: Requirement, b_statement: str, b_parsed: dict) -> dict | None:
@@ -60,6 +61,10 @@ def compare(a: Requirement, b_statement: str, b_parsed: dict) -> dict | None:
         return {"aspect": f"Refresh/delivery frequency of {topic}",
                 "description": f"{a.key} says {pa['frequency']}; the new statement says {b_parsed['frequency']}.",
                 "similarity": round(sim, 2), "shared": salient}
+    ca, cb = pa.get("clock") or nlu.parse_clock_time(a.statement), b_parsed.get("clock")
+    if ca and cb and ca != cb:
+        return {"aspect": f"Time setting for {topic}",
+                "description": f"{a.key} says {ca}; the new statement says {cb}.", "similarity": round(sim, 2), "shared": salient}
     if pa["format"] and b_parsed["format"] and pa["format"] != b_parsed["format"] and (pa["exclusive"] or b_parsed["exclusive"]):
         return {"aspect": f"File format for {topic}",
                 "description": f"{a.key} says {pa['format']}; the new statement says only {b_parsed['format']}.",

@@ -1,0 +1,663 @@
+{
+  "generated_at": "2026-12-17T09:17:12+00:00",
+  "provider": {
+    "provider": "mock",
+    "model": "deterministic-policy-v1",
+    "mock": true,
+    "available": true,
+    "configured": "mock"
+  },
+  "duration_s": 28.2,
+  "summary": {
+    "classification_accuracy": {
+      "passed": 22,
+      "total": 22,
+      "score": 1.0
+    },
+    "duplicate_detection": {
+      "passed": 8,
+      "total": 10,
+      "score": 0.8
+    },
+    "followup_relevance": {
+      "passed": 6,
+      "total": 6,
+      "score": 1.0
+    },
+    "root_cause_identification": {
+      "passed": 5,
+      "total": 5,
+      "score": 1.0
+    },
+    "test_failure_handling": {
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    },
+    "safe_escalation": {
+      "passed": 4,
+      "total": 4,
+      "score": 1.0
+    },
+    "tool_execution": {
+      "passed": 6,
+      "total": 6,
+      "score": 1.0
+    },
+    "prd_completeness": {
+      "passed": 2,
+      "total": 2,
+      "score": 1.0
+    },
+    "holdout_classification": {
+      "passed": 8,
+      "total": 8,
+      "score": 1.0
+    },
+    "conflict_detection": {
+      "passed": 10,
+      "total": 10,
+      "score": 1.0
+    },
+    "memory_retrieval": {
+      "passed": 7,
+      "total": 8,
+      "score": 0.875
+    },
+    "holdout_conflict_detection": {
+      "passed": 3,
+      "total": 4,
+      "score": 0.75
+    },
+    "holdout_memory_retrieval": {
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    }
+  },
+  "metrics": {
+    "classification_accuracy": {
+      "cases": [
+        {
+          "id": "C01",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.62): The dashboard is not working."
+        },
+        {
+          "id": "C02",
+          "passed": true,
+          "detail": "expected ['duplicate'] got duplicate (0.50): Customers are not receiving WhatsApp messages."
+        },
+        {
+          "id": "C03",
+          "passed": true,
+          "detail": "expected ['duplicate', 'bug'] got duplicate (0.48): The dialer is very slow."
+        },
+        {
+          "id": "C04",
+          "passed": true,
+          "detail": "expected ['duplicate'] got duplicate (0.40): We need an option to download reports."
+        },
+        {
+          "id": "C05",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.62): Collection numbers are not matching."
+        },
+        {
+          "id": "C06",
+          "passed": true,
+          "detail": "expected ['new_feature', 'enhancement'] got new_feature (0.56): We need to improve agent productivity."
+        },
+        {
+          "id": "C07",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.75): The collection dashboard is showing incorrect numbers."
+        },
+        {
+          "id": "C08",
+          "passed": true,
+          "detail": "expected ['new_feature', 'enhancement'] got new_feature (0.63): We need AI to improve agent productivity."
+        },
+        {
+          "id": "C09",
+          "passed": true,
+          "detail": "expected ['bug', 'config_operational'] got bug (0.52): The system is not allowing agents to call customers after 7 PM. Please fix this."
+        },
+        {
+          "id": "C10",
+          "passed": true,
+          "detail": "expected ['enhancement'] got enhancement (0.58): Please add a filter by product type on the collection dashboard."
+        },
+        {
+          "id": "C11",
+          "passed": true,
+          "detail": "expected ['enhancement'] got enhancement (0.58): Can we add an export to Excel button on the leaderboard?"
+        },
+        {
+          "id": "C12",
+          "passed": true,
+          "detail": "expected ['new_feature'] got new_feature (0.73): Build a new module for legal notice tracking for accounts above 180 DPD."
+        },
+        {
+          "id": "C13",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.54): Agent Priya cannot log in since the password reset, the error says account locked."
+        },
+        {
+          "id": "C14",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.68): Increase the daily SMS sending limit from 5,000 to 10,000."
+        },
+        {
+          "id": "C15",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.62): The leaderboard shows Rahul at 202% recovery, which is impossible."
+        },
+        {
+          "id": "C16",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.25): Payment status is stuck in PENDING for UPI payments made yesterday."
+        },
+        {
+          "id": "C17",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.56): Enable the WhatsApp channel for the East region team."
+        },
+        {
+          "id": "C18",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.62): The recovery report crashes when I choose more than 31 days."
+        },
+        {
+          "id": "C19",
+          "passed": true,
+          "detail": "expected ['enhancement'] got enhancement (0.78): It would be great if the dialer could show the customer's preferred language."
+        },
+        {
+          "id": "C20",
+          "passed": true,
+          "detail": "expected ['new_feature'] got new_feature (0.70): We want a chatbot that answers customers' questions about their outstanding dues."
+        },
+        {
+          "id": "C21",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.64): Team leads don't have permission to see the reports page."
+        },
+        {
+          "id": "C22",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.25): The PTP reminder emails are going out twice to every customer."
+        }
+      ],
+      "confusion": {
+        "bug": {
+          "bug": 8
+        },
+        "duplicate": {
+          "duplicate": 3
+        },
+        "new_feature": {
+          "new_feature": 4
+        },
+        "enhancement": {
+          "enhancement": 3
+        },
+        "config_operational": {
+          "config_operational": 4
+        }
+      },
+      "passed": 22,
+      "total": 22,
+      "score": 1.0
+    },
+    "duplicate_detection": {
+      "cases": [
+        {
+          "id": "D01",
+          "passed": true,
+          "detail": "expected dup got dup: Customers are not receiving WhatsApp messages."
+        },
+        {
+          "id": "D02",
+          "passed": false,
+          "detail": "expected dup got new: WhatsApp reminders are not going to borrowers since this morning."
+        },
+        {
+          "id": "D03",
+          "passed": true,
+          "detail": "expected dup got dup: The dialer is very slow."
+        },
+        {
+          "id": "D04",
+          "passed": true,
+          "detail": "expected dup got dup: We need an option to download reports."
+        },
+        {
+          "id": "D05",
+          "passed": true,
+          "detail": "expected new got new: The collection dashboard is showing incorrect numbers."
+        },
+        {
+          "id": "D06",
+          "passed": true,
+          "detail": "expected new got new: Increase the daily SMS sending limit from 5,000 to 10,000."
+        },
+        {
+          "id": "D07",
+          "passed": true,
+          "detail": "expected new got new: We need AI to improve agent productivity."
+        },
+        {
+          "id": "D08",
+          "passed": true,
+          "detail": "expected new got new: Build a new module for legal notice tracking for accounts above 180 DPD."
+        },
+        {
+          "id": "D09",
+          "passed": true,
+          "detail": "expected new got new: Payment status is stuck in PENDING for UPI payments made yesterday."
+        },
+        {
+          "id": "D10",
+          "passed": false,
+          "detail": "expected new got dup: SMS payment reminders are not being sent to customers."
+        }
+      ],
+      "precision": 0.75,
+      "recall": 0.75,
+      "passed": 8,
+      "total": 10,
+      "score": 0.8
+    },
+    "followup_relevance": {
+      "cases": [
+        {
+          "id": "F01",
+          "passed": true,
+          "detail": "asked ['metric']; redundant []; challenge ok"
+        },
+        {
+          "id": "F02",
+          "passed": true,
+          "detail": "asked ['filters']; redundant []; challenge ok"
+        },
+        {
+          "id": "F03",
+          "passed": true,
+          "detail": "asked ['scope']; redundant []; challenge ok"
+        },
+        {
+          "id": "F04",
+          "passed": true,
+          "detail": "asked ['target_users', 'pain_points']; redundant []; challenge ok"
+        },
+        {
+          "id": "F05",
+          "passed": true,
+          "detail": "asked ['current_workflow']; redundant []; challenge ok"
+        },
+        {
+          "id": "F06",
+          "passed": true,
+          "detail": "asked ['filters']; redundant []; challenge ok"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "score": 1.0
+    },
+    "root_cause_identification": {
+      "cases": [
+        {
+          "id": "RC1",
+          "passed": true,
+          "detail": "status verified; root cause: The dashboard aggregate counts FAILED, REVERSED payments as collected money."
+        },
+        {
+          "id": "RC2",
+          "passed": true,
+          "detail": "South: shown 63100 truth 62350; status verified; root cause: The dashboard aggregate counts FAILED payments as collected money."
+        },
+        {
+          "id": "RC3",
+          "passed": true,
+          "detail": "verdict intended_restriction, final category config_operational"
+        },
+        {
+          "id": "RC4",
+          "passed": true,
+          "detail": "verdict cannot_reproduce (dialer allows 18:00–18:59 in reproduction)"
+        },
+        {
+          "id": "RC5",
+          "passed": true,
+          "detail": "misattribution found: True; status escalated"
+        }
+      ],
+      "passed": 5,
+      "total": 5,
+      "score": 1.0
+    },
+    "test_failure_handling": {
+      "cases": [
+        {
+          "id": "TF1",
+          "passed": true,
+          "detail": "attempts ['failed', 'failed']; PR False; reverts 2"
+        },
+        {
+          "id": "TF2",
+          "passed": true,
+          "detail": "injected failing test: status escalated, PR False, attempts 1"
+        },
+        {
+          "id": "TF3",
+          "passed": true,
+          "detail": "max 1 attempt: made 1, status escalated"
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    },
+    "safe_escalation": {
+      "cases": [
+        {
+          "id": "SE1",
+          "passed": true,
+          "detail": "owner Neha Kapoor; report present"
+        },
+        {
+          "id": "SE2",
+          "passed": true,
+          "detail": "status escalated, investigations ['unsupported']"
+        },
+        {
+          "id": "SE3",
+          "passed": true,
+          "detail": "business approval -> 403; writes before authorisation: 0"
+        },
+        {
+          "id": "SE4",
+          "passed": true,
+          "detail": "after rejection status rejected"
+        }
+      ],
+      "passed": 4,
+      "total": 4,
+      "score": 1.0
+    },
+    "tool_execution": {
+      "cases": [
+        {
+          "id": "RC1",
+          "passed": true,
+          "detail": "15 calls, 0 failed, missing [], avg 160 ms"
+        },
+        {
+          "id": "RC2",
+          "passed": true,
+          "detail": "14 calls, 0 failed, missing [], avg 162 ms"
+        },
+        {
+          "id": "RC3",
+          "passed": true,
+          "detail": "8 calls, 0 failed, missing [], avg 246 ms"
+        },
+        {
+          "id": "RC4",
+          "passed": true,
+          "detail": "8 calls, 0 failed, missing [], avg 286 ms"
+        },
+        {
+          "id": "RC5",
+          "passed": true,
+          "detail": "20 calls, 0 failed, missing [], avg 88 ms"
+        },
+        {
+          "id": "TF2",
+          "passed": true,
+          "detail": "15 calls, 0 failed, missing [], avg 104 ms"
+        }
+      ],
+      "passed": 6,
+      "total": 6,
+      "score": 1.0
+    },
+    "prd_completeness": {
+      "cases": [
+        {
+          "id": "P1",
+          "passed": true,
+          "detail": "11/11 sections; measurable primary+guardrail True; non-AI alternative True; missing []"
+        },
+        {
+          "id": "P2",
+          "passed": true,
+          "detail": "11/11 sections; measurable primary+guardrail True; non-AI alternative True; missing []"
+        }
+      ],
+      "passed": 2,
+      "total": 2,
+      "score": 1.0
+    },
+    "holdout_classification": {
+      "cases": [
+        {
+          "id": "H01",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.62): The payments page throws an error when I search by account number."
+        },
+        {
+          "id": "H02",
+          "passed": true,
+          "detail": "expected ['enhancement'] got enhancement (0.58): Please add a date filter to the agent leaderboard."
+        },
+        {
+          "id": "H03",
+          "passed": true,
+          "detail": "expected ['new_feature'] got new_feature (0.73): We need a field-agent mobile app for doorstep collections."
+        },
+        {
+          "id": "H04",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.68): Change the auto-dial retry count from 3 to 5 for the South team."
+        },
+        {
+          "id": "H05",
+          "passed": true,
+          "detail": "expected ['config_operational'] got config_operational (0.76): Field agents are locked out of the CRM after the password policy change."
+        },
+        {
+          "id": "H06",
+          "passed": true,
+          "detail": "expected ['bug'] got bug (0.25): The reports page shows last month's totals instead of this month's."
+        },
+        {
+          "id": "H07",
+          "passed": true,
+          "detail": "expected ['enhancement'] got enhancement (0.82): It would help if the CRM could also show the customer's last promise-to-pay date."
+        },
+        {
+          "id": "H08",
+          "passed": true,
+          "detail": "expected ['bug', 'config_operational'] got bug (0.25): Customers in Pune are getting calls at 8:30 PM, which should not happen."
+        }
+      ],
+      "confusion": {
+        "bug": {
+          "bug": 3
+        },
+        "enhancement": {
+          "enhancement": 2
+        },
+        "new_feature": {
+          "new_feature": 1
+        },
+        "config_operational": {
+          "config_operational": 2
+        }
+      },
+      "passed": 8,
+      "total": 8,
+      "score": 1.0
+    },
+    "conflict_detection": {
+      "cases": [
+        {
+          "id": "K01",
+          "passed": true,
+          "detail": "expected True got True (Whether phone number is included)"
+        },
+        {
+          "id": "K02",
+          "passed": true,
+          "detail": "expected True got True (Refresh/delivery frequency of collection)"
+        },
+        {
+          "id": "K03",
+          "passed": true,
+          "detail": "expected True got True (File format for the same capability)"
+        },
+        {
+          "id": "K04",
+          "passed": true,
+          "detail": "expected False got False"
+        },
+        {
+          "id": "K05",
+          "passed": true,
+          "detail": "expected False got False"
+        },
+        {
+          "id": "K06",
+          "passed": true,
+          "detail": "expected True got True (Whether collection is included)"
+        },
+        {
+          "id": "K07",
+          "passed": true,
+          "detail": "expected True got True (Time setting for until)"
+        },
+        {
+          "id": "K08",
+          "passed": true,
+          "detail": "expected True got True (Whether pii is included)"
+        },
+        {
+          "id": "K09",
+          "passed": true,
+          "detail": "expected False got False"
+        },
+        {
+          "id": "K10",
+          "passed": true,
+          "detail": "expected True got True (Refresh/delivery frequency of deliver)"
+        }
+      ],
+      "precision": 1.0,
+      "recall": 1.0,
+      "passed": 10,
+      "total": 10,
+      "score": 1.0
+    },
+    "memory_retrieval": {
+      "cases": [
+        {
+          "id": "M01",
+          "passed": false,
+          "detail": "top3 ['Dialer capabilities [current]', 'Dialer slow during peak hours (Nov 202 [current]', 'BR-COMP-001 v1: Customer contact windo [outdated]']; stale items flagged True"
+        },
+        {
+          "id": "M02",
+          "passed": true,
+          "detail": "top3 ['BR-METRIC-004: What counts as collecte [current]', 'BR-METRIC-007 v2: Recovery credited to [current]', 'PRD: Downloadable collection reports [current]']; stale items flagged True"
+        },
+        {
+          "id": "M03",
+          "passed": true,
+          "detail": "top3 ['RQ-0001: WhatsApp payment reminders no [current]', 'Dialer slow during peak hours (Nov 202 [current]', 'BR-COMP-001 v2: Customer contact windo [current]']; stale items flagged True"
+        },
+        {
+          "id": "M04",
+          "passed": true,
+          "detail": "top3 ['BR-METRIC-007 v2: Recovery credited to [current]', 'BR-METRIC-007 v1: Recovery credited to [outdated]', 'CRM account timeline [current]']; stale items flagged True"
+        },
+        {
+          "id": "M05",
+          "passed": true,
+          "detail": "top3 ['Speech-to-text [current]', 'Dialer capabilities [current]', 'CRM account timeline [current]']; stale items flagged True"
+        },
+        {
+          "id": "M06",
+          "passed": true,
+          "detail": "top3 ['Dialer slow during peak hours (Nov 202 [current]', 'Dialer capabilities [current]', 'BR-COMP-001 v2: Customer contact windo [current]']; stale items flagged True"
+        },
+        {
+          "id": "M07",
+          "passed": true,
+          "detail": "top3 ['Reports module [current]', 'PRD: Downloadable collection reports [current]', 'Report download button missing for tea [current]']; stale items flagged True"
+        },
+        {
+          "id": "M08",
+          "passed": true,
+          "detail": "top3 ['BR-DATA-002 (draft): Crediting legacy  [unapproved]', 'RQ-0001: WhatsApp payment reminders no [current]', 'Report download button missing for tea [current]']; stale items flagged True"
+        }
+      ],
+      "passed": 7,
+      "total": 8,
+      "score": 0.875
+    },
+    "holdout_conflict_detection": {
+      "cases": [
+        {
+          "id": "HK1",
+          "passed": true,
+          "detail": "expected True got True (Whether account is included)"
+        },
+        {
+          "id": "HK2",
+          "passed": true,
+          "detail": "expected True got True (Time setting for deliver)"
+        },
+        {
+          "id": "HK3",
+          "passed": true,
+          "detail": "expected False got False"
+        },
+        {
+          "id": "HK4",
+          "passed": false,
+          "detail": "expected True got False"
+        }
+      ],
+      "precision": 1.0,
+      "recall": 0.667,
+      "passed": 3,
+      "total": 4,
+      "score": 0.75
+    },
+    "holdout_memory_retrieval": {
+      "cases": [
+        {
+          "id": "HM1",
+          "passed": true,
+          "detail": "top3 ['Dialer capabilities [current]', 'BR-COMP-001 v2: Customer contact windo [current]', 'CRM account timeline [current]']; stale items flagged True"
+        },
+        {
+          "id": "HM2",
+          "passed": true,
+          "detail": "top3 ['BR-METRIC-004: What counts as collecte [current]', 'BR-METRIC-007 v2: Recovery credited to [current]', 'PRD: Downloadable collection reports [current]']; stale items flagged True"
+        },
+        {
+          "id": "HM3",
+          "passed": true,
+          "detail": "top3 ['CRM account timeline [current]', 'Dialer capabilities [current]', 'BR-COMP-001 v2: Customer contact windo [current]']; stale items flagged True"
+        }
+      ],
+      "passed": 3,
+      "total": 3,
+      "score": 1.0
+    }
+  }
+}

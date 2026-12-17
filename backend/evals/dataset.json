@@ -1,0 +1,69 @@
+{
+  "_note": "Labels were written before the first evaluation run and are not tuned to the system's output. 'accept' lists every label counted as correct for genuinely ambiguous inputs.",
+  "classification": [
+    {"id": "C01", "text": "The dashboard is not working.", "accept": ["bug"]},
+    {"id": "C02", "text": "Customers are not receiving WhatsApp messages.", "accept": ["duplicate"]},
+    {"id": "C03", "text": "The dialer is very slow.", "accept": ["duplicate", "bug"]},
+    {"id": "C04", "text": "We need an option to download reports.", "accept": ["duplicate"]},
+    {"id": "C05", "text": "Collection numbers are not matching.", "accept": ["bug"]},
+    {"id": "C06", "text": "We need to improve agent productivity.", "accept": ["new_feature", "enhancement"]},
+    {"id": "C07", "text": "The collection dashboard is showing incorrect numbers.", "accept": ["bug"]},
+    {"id": "C08", "text": "We need AI to improve agent productivity.", "accept": ["new_feature", "enhancement"]},
+    {"id": "C09", "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.", "accept": ["bug", "config_operational"]},
+    {"id": "C10", "text": "Please add a filter by product type on the collection dashboard.", "accept": ["enhancement"]},
+    {"id": "C11", "text": "Can we add an export to Excel button on the leaderboard?", "accept": ["enhancement"]},
+    {"id": "C12", "text": "Build a new module for legal notice tracking for accounts above 180 DPD.", "accept": ["new_feature"]},
+    {"id": "C13", "text": "Agent Priya cannot log in since the password reset, the error says account locked.", "accept": ["config_operational"]},
+    {"id": "C14", "text": "Increase the daily SMS sending limit from 5,000 to 10,000.", "accept": ["config_operational"]},
+    {"id": "C15", "text": "The leaderboard shows Rahul at 202% recovery, which is impossible.", "accept": ["bug"]},
+    {"id": "C16", "text": "Payment status is stuck in PENDING for UPI payments made yesterday.", "accept": ["bug"]},
+    {"id": "C17", "text": "Enable the WhatsApp channel for the East region team.", "accept": ["config_operational"]},
+    {"id": "C18", "text": "The recovery report crashes when I choose more than 31 days.", "accept": ["bug"]},
+    {"id": "C19", "text": "It would be great if the dialer could show the customer's preferred language.", "accept": ["enhancement"]},
+    {"id": "C20", "text": "We want a chatbot that answers customers' questions about their outstanding dues.", "accept": ["new_feature"]},
+    {"id": "C21", "text": "Team leads don't have permission to see the reports page.", "accept": ["config_operational"]},
+    {"id": "C22", "text": "The PTP reminder emails are going out twice to every customer.", "accept": ["bug"]}
+  ],
+  "duplicates": [
+    {"id": "D01", "text": "Customers are not receiving WhatsApp messages.", "duplicate": true},
+    {"id": "D02", "text": "WhatsApp reminders are not going to borrowers since this morning.", "duplicate": true},
+    {"id": "D03", "text": "The dialer is very slow.", "duplicate": true},
+    {"id": "D04", "text": "We need an option to download reports.", "duplicate": true},
+    {"id": "D05", "text": "The collection dashboard is showing incorrect numbers.", "duplicate": false},
+    {"id": "D06", "text": "Increase the daily SMS sending limit from 5,000 to 10,000.", "duplicate": false},
+    {"id": "D07", "text": "We need AI to improve agent productivity.", "duplicate": false},
+    {"id": "D08", "text": "Build a new module for legal notice tracking for accounts above 180 DPD.", "duplicate": false},
+    {"id": "D09", "text": "Payment status is stuck in PENDING for UPI payments made yesterday.", "duplicate": false},
+    {"id": "D10", "text": "SMS payment reminders are not being sent to customers.", "duplicate": false}
+  ],
+  "followups": [
+    {"id": "F01", "text": "The collection dashboard is showing incorrect numbers.", "acceptable": ["metric", "date_range", "filters", "actual_value", "expected_value"], "forbidden": ["component"]},
+    {"id": "F02", "text": "The dashboard collected amount for 1 Dec to 7 Dec is wrong.", "acceptable": ["filters", "actual_value", "expected_value"], "forbidden": ["component", "metric", "date_range"]},
+    {"id": "F03", "text": "The system is not allowing agents to call customers after 7 PM.", "acceptable": ["scope", "business_need", "error_message"], "forbidden": ["action", "observed_time"]},
+    {"id": "F04", "text": "We need AI to improve agent productivity.", "acceptable": ["target_users", "pain_points"], "forbidden": ["proposed_solution"], "challenge": true},
+    {"id": "F05", "text": "Our tele-calling collection agents spend too long typing notes after calls; we need AI to help.", "acceptable": ["current_workflow", "success_baseline", "target"], "forbidden": ["target_users", "pain_points", "proposed_solution"], "challenge": true},
+    {"id": "F06", "text": "The leaderboard recovery rate for 1 Dec to 14 Dec looks wrong.", "acceptable": ["filters", "actual_value", "expected_value"], "forbidden": ["component", "metric", "date_range"]}
+  ],
+  "conflicts": [
+    {"id": "K01", "existing": "The exported report must include the customer's full phone number.", "new": "Customer phone numbers must be masked in exported reports.", "conflict": true},
+    {"id": "K02", "existing": "The collection report refreshes daily.", "new": "The collection report must refresh hourly.", "conflict": true},
+    {"id": "K03", "existing": "Team leads can export the report as CSV.", "new": "The report export must be only PDF.", "conflict": true},
+    {"id": "K04", "existing": "Team leads can export the report as CSV.", "new": "The report should show the agent name for each payment.", "conflict": false},
+    {"id": "K05", "existing": "Exports include the customer phone number.", "new": "Exports include the agent's employee ID.", "conflict": false},
+    {"id": "K06", "existing": "The dashboard must show collection efficiency.", "new": "The dashboard must not show collection efficiency to field agents.", "conflict": true},
+    {"id": "K07", "existing": "Agents can call customers until 7 PM.", "new": "Allow agents to call customers until 9 PM.", "conflict": true},
+    {"id": "K08", "existing": "Reports include the customer email address.", "new": "Reports must not include any PII.", "conflict": true},
+    {"id": "K09", "existing": "Team leads can download reports.", "new": "Team leads can schedule reports to be emailed to them.", "conflict": false},
+    {"id": "K10", "existing": "Send a weekly summary email to managers.", "new": "Send a daily summary email to managers.", "conflict": true}
+  ],
+  "memory": [
+    {"id": "M01", "query": "what are the allowed calling hours for customers", "expect_title_prefix": "BR-COMP-001 v2"},
+    {"id": "M02", "query": "how is collected amount defined on the dashboard", "expect_title_prefix": "BR-METRIC-004"},
+    {"id": "M03", "query": "whatsapp messages failing for customers", "expect_title_prefix": "RQ-0001"},
+    {"id": "M04", "query": "who gets credit for recovery after account reallocation", "expect_title_prefix": "BR-METRIC-007 v2"},
+    {"id": "M05", "query": "is speech to text available for call recordings", "expect_title_prefix": "Speech-to-text"},
+    {"id": "M06", "query": "dialer loading slowly in the morning", "expect_title_prefix": "Dialer slow"},
+    {"id": "M07", "query": "export customer phone numbers in reports", "expect_title_prefix": "PRD: Downloadable"},
+    {"id": "M08", "query": "legacy payments without a collector", "expect_title_prefix": "BR-DATA-002"}
+  ]
+}

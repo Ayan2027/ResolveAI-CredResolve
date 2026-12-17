@@ -33,11 +33,13 @@ BUG_CUES = [r"incorrect", r"\bwrong\b", r"not (?:working|matching|showing|loadin
 FEATURE_CUES = [r"\bwe need\b", r"\bneed (?:an?|to|the)\b", r"\bwant\b", r"\badd\b", r"\bnew\b", r"ability to",
                 r"option to", r"would like", r"\bbuild\b", r"introduce", r"\bfeature\b", r"\bAI\b", r"automate"]
 ENHANCE_CUES = [r"improve", r"better", r"faster", r"enhance", r"existing", r"currently", r"extend", r"also",
-                r"more (?:options|filters)", r"upgrade", r"optimi[sz]e"]
+                r"more (?:options|filters)", r"upgrade", r"optimi[sz]e", r"would be (?:great|nice|good|helpful)",
+                r"it would help", r"could (?:also )?(?:show|display|have|support|include)"]
 RESTRICT_CUES = [r"not allow", r"isn'?t allow", r"blocked", r"unable to", r"can'?t\b", r"cannot", r"not able to",
                  r"restrict", r"prevent", r"after \d{1,2}\s*(?:pm|am)", r"denied", r"permission"]
 CONFIG_CUES = [r"setting", r"configur", r"template", r"permission", r"access", r"limit", r"threshold",
-               r"enable", r"disable", r"toggle", r"policy"]
+               r"enable", r"disable", r"toggle", r"policy", r"locked", r"lock(?:ed)? out", r"password", r"log ?in\b",
+               r"retry count", r"change the .{0,30} from \d", r"increase the .{0,30} (?:limit|count)", r"\brole\b"]
 DONT_KNOW = [r"\bdon'?t know\b", r"\bnot sure\b", r"\bno idea\b", r"\bunknown\b", r"\bskip\b", r"\bn/?a\b",
              r"\bcan'?t say\b", r"that'?s all"]
 AI_CUES = [r"\bAI\b", r"\bA\.I\.", r"artificial intelligence", r"machine learning", r"\bML\b", r"\bGPT\b",

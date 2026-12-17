@@ -30,7 +30,16 @@ def _distribution(scores: dict[str, float]) -> list[tuple[str, float]]:
 
 def find_duplicates(db: Session, text: str, exclude_request_id: int | None, threshold: float) -> list[dict]:
     hits = store.search(db, text, kinds=["resolved_issue", "open_request"], top_k=3, min_score=threshold)
-    return [h for h in hits if h["data"].get("request_id") != exclude_request_id]
+    mine = nlu.primary_component(text)
+    out = []
+    for h in hits:
+        if h["data"].get("request_id") == exclude_request_id:
+            continue
+        theirs = nlu.primary_component(h["title"] + " " + h["content"])
+        if mine and theirs and mine != theirs:
+            continue  # same words, different component: not the same issue
+        out.append(h)
+    return out
 
 
 def feedback_prior(db: Session, text: str) -> list[dict]:
@@ -59,10 +68,15 @@ def heuristic_classify(db: Session, text: str, request_id: int | None, dup_thres
     if nlu.mentions_ai(text) and scores[Category.BUG] < 0.3:
         scores[Category.NEW_FEATURE] += 0.2
         evidence.append("Proposes a new capability (AI) rather than describing a malfunction")
-    comps = nlu.detect_components(text)
-    if comps and scores[Category.ENHANCEMENT] > 0.1 and not nlu.has_any(nlu.BUG_CUES, text):
-        scores[Category.ENHANCEMENT] += 0.1
-        evidence.append(f"Refers to existing component(s): {', '.join(comps)}")
+    comps = [c for c in nlu.detect_components(text) if c != "productivity"]
+    additive = nlu.has_any([r"\badd\b", r"option to", r"ability to", r"could (?:also )?\w+", r"would be", r"it would help",
+                            r"\bnew (?:filter|column|button|field)"], text)
+    if comps and (additive or scores[Category.ENHANCEMENT] > 0.1) and not nlu.has_any(nlu.BUG_CUES, text):
+        # Asking for more on something that already exists is an enhancement, not a new product.
+        moved = min(scores[Category.NEW_FEATURE] - 0.08, 0.3)
+        scores[Category.NEW_FEATURE] -= max(moved, 0)
+        scores[Category.ENHANCEMENT] += 0.25
+        evidence.append(f"Extends an existing component ({', '.join(comps)}) rather than introducing a new one")
 
     dups = find_duplicates(db, text, request_id, dup_threshold)
     duplicate_of = None

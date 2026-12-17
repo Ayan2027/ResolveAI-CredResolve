@@ -110,6 +110,8 @@ def seed(db: Session) -> None:
                  context={"seeded": True, "phase": "prd"}, created_at=now - timedelta(days=12))
     db.add(rq)
     db.flush()
+    store.add_item(db, kind="open_request", title=f"{rq.key}: {rq.title}", content=rq.description, tags=["open"],
+                   data={"request_id": rq.id, "key": rq.key})
     sections = {
         "problem_statement": "Team leads rebuild the daily collection report by hand from the dashboard, taking ~45 minutes a day.",
         "target_users": "Collection team leads and operations managers",

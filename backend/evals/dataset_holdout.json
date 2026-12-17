@@ -1,0 +1,24 @@
+{
+  "_note": "Held-out cases written after evaluation run 1 and BEFORE any fixes made in response to it. Never used for development; reported separately.",
+  "classification": [
+    {"id": "H01", "text": "The payments page throws an error when I search by account number.", "accept": ["bug"]},
+    {"id": "H02", "text": "Please add a date filter to the agent leaderboard.", "accept": ["enhancement"]},
+    {"id": "H03", "text": "We need a field-agent mobile app for doorstep collections.", "accept": ["new_feature"]},
+    {"id": "H04", "text": "Change the auto-dial retry count from 3 to 5 for the South team.", "accept": ["config_operational"]},
+    {"id": "H05", "text": "Field agents are locked out of the CRM after the password policy change.", "accept": ["config_operational"]},
+    {"id": "H06", "text": "The reports page shows last month's totals instead of this month's.", "accept": ["bug"]},
+    {"id": "H07", "text": "It would help if the CRM could also show the customer's last promise-to-pay date.", "accept": ["enhancement"]},
+    {"id": "H08", "text": "Customers in Pune are getting calls at 8:30 PM, which should not happen.", "accept": ["bug", "config_operational"]}
+  ],
+  "conflicts": [
+    {"id": "HK1", "existing": "Show the customer's full PAN on the account page.", "new": "The account page must never display PAN; mask it.", "conflict": true},
+    {"id": "HK2", "existing": "Send payment reminders at 10 AM.", "new": "Send payment reminders at 6 PM.", "conflict": true},
+    {"id": "HK3", "existing": "Team leads can export the daily report.", "new": "Team leads can filter the daily report by agent.", "conflict": false},
+    {"id": "HK4", "existing": "The dashboard refreshes every hour.", "new": "The dashboard must be real-time.", "conflict": true}
+  ],
+  "memory": [
+    {"id": "HM1", "query": "can agents call borrowers late in the evening", "expect_title_prefix": "BR-COMP-001 v2"},
+    {"id": "HM2", "query": "are chargebacks counted in collections", "expect_title_prefix": "BR-METRIC-004"},
+    {"id": "HM3", "query": "after-call notes in the CRM", "expect_title_prefix": "CRM account timeline"}
+  ]
+}
