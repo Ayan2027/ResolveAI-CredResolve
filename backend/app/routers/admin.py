@@ -56,7 +56,7 @@ def metrics(db: Session = Depends(get_db), user: User = Depends(current_user)):
 def notifications(db: Session = Depends(get_db), user: User = Depends(current_user)):
     rows = db.scalars(select(Notification).where(Notification.user_id == user.id).order_by(Notification.id.desc()).limit(30))
     return [{"id": n.id, "message": n.message, "request_id": n.request_id, "read": n.read,
-             "created_at": n.created_at.isoformat()} for n in rows]
+             "created_at": serializers._iso(n.created_at)} for n in rows]
 
 
 @router.post("/notifications/read")
@@ -213,7 +213,7 @@ def usage(db: Session = Depends(get_db), user: User = Depends(current_user)):
     rows = list(db.scalars(select(LlmUsage).order_by(LlmUsage.id.desc()).limit(200)))
     return {"calls": len(rows), "cost_usd": round(sum(r.cost_usd for r in rows), 4),
             "rows": [{"purpose": r.purpose, "model": r.model, "input_tokens": r.input_tokens, "output_tokens": r.output_tokens,
-                      "cost_usd": r.cost_usd, "latency_ms": r.latency_ms, "created_at": r.created_at.isoformat()} for r in rows]}
+                      "cost_usd": r.cost_usd, "latency_ms": r.latency_ms, "created_at": serializers._iso(r.created_at)} for r in rows]}
 
 
 EVAL_RESULTS = BACKEND_DIR / "evals" / "results" / "latest.json"

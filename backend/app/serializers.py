@@ -1,4 +1,6 @@
 """Model → JSON helpers for the API."""
+from datetime import timezone
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -7,7 +9,12 @@ from .models import (Approval, AuditLog, Category, ClassificationRecord, Conflic
 
 
 def _iso(dt):
-    return dt.isoformat() if dt else None
+    """SQLite drops tzinfo; every stored timestamp is UTC, so say so explicitly."""
+    if not dt:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.isoformat()
 
 
 def user(u: User | None) -> dict | None:

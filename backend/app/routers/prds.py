@@ -76,6 +76,7 @@ def add_requirement(prd_id: int, body: RequirementIn, db: Session = Depends(get_
     request = db.get(Request, prd.request_id) if prd.request_id else None
     if request:
         if found:
+            request.blockers = list(request.blockers or []) + [f"Open requirement conflict on PRD #{prd.id}: {c.aspect}" for c in found]
             lines = []
             for c in found:
                 cd = serializers.conflict(db, c)
@@ -112,6 +113,7 @@ def resolve(conflict_id: int, body: ResolveIn, db: Session = Depends(get_db), us
         raise HTTPException(422, str(exc)) from exc
     request = db.get(Request, prd.request_id) if prd.request_id else None
     if request:
+        request.blockers = [b for b in (request.blockers or []) if b != f"Open requirement conflict on PRD #{prd.id}: {c.aspect}"]
         orchestrator._say(db, request, f"Conflict '{c.aspect}' resolved by {user.name}: {body.decision.replace('_', ' ')}. "
                                        f"Rationale: {body.note}", "conflict", prd_id=prd.id)
     if prd.status == "changes_requested" and not any(x.status == "open" for x in db.scalars(select(Conflict).where(Conflict.prd_id == prd.id))):

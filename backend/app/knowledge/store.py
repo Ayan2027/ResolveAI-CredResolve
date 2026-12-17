@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..models import KnowledgeItem
+from ..serializers import _iso
 from .embeddings import cosine, get_embedder
 
 
@@ -89,4 +90,4 @@ def serialize(db: Session, item: KnowledgeItem) -> dict:
             "status": item.status, "rule_key": item.rule_key, "version": item.version,
             "valid_from": item.valid_from, "valid_to": item.valid_to, "superseded_by_id": item.superseded_by_id,
             "source_ref": item.source_ref, "data": item.data, "trust": fresh["trust"], "flags": fresh["flags"],
-            "created_at": item.created_at.isoformat() if item.created_at else None}
+            "created_at": _iso(item.created_at)}

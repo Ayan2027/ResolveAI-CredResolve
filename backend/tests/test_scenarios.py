@@ -120,6 +120,8 @@ def test_scenario_4_conflicting_stakeholders_never_overwrite_agreed_requirement(
     assert "phone" in c["aspect"].lower()
     statuses = {r["key"]: r["status"] for r in out["prd"]["requirements"]}
     assert statuses["REQ-02"] == "agreed" and statuses[c["new"]["key"]] == "conflicting"
+    blocked = api.get("admin", f"/api/requests/{out['prd']['request']['id']}").json()
+    assert any("Open requirement conflict" in b for b in blocked["blockers"])
     # Unauthorised users cannot resolve; generic approval path is refused.
     assert api.post("compliance", f"/api/conflicts/{c['id']}/resolve", {"decision": "accept_new", "note": "compliance wins"}).status_code == 403
     # PRD cannot be (re)approved while the conflict is open.
@@ -132,6 +134,7 @@ def test_scenario_4_conflicting_stakeholders_never_overwrite_agreed_requirement(
     assert statuses["REQ-02"] == "superseded"  # kept in history, not deleted
     assert any(r["status"] == "agreed" and "mask" in r["statement"] for r in res["requirements"])
     assert res["status"] == "in_review"  # needs re-approval
+    assert not any("Open requirement conflict" in b for b in api.get("admin", f"/api/requests/{res['request']['id']}").json()["blockers"])
     history = api.get("admin", f"/api/audit?request_id={res['request']['id']}").json()
     actions = [h["action"] for h in history]
     assert "conflict_detected" in actions and "conflict_resolved" in actions
