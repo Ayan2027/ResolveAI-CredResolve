@@ -1,0 +1,9 @@
+{
+  "timezone": "Asia/Kolkata",
+  "window_start": "08:00",
+  "window_end": "19:00",
+  "blocked_dates": ["2026-12-25"],
+  "source_rule": "BR-COMP-001",
+  "owner": "compliance",
+  "last_changed": "2026-04-01"
+}
