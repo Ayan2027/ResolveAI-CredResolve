@@ -1,6 +1,7 @@
 """FastAPI application entry point."""
 import logging
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,8 +15,18 @@ from .routers import admin, auth, prds, requests, workflow
 log = logging.getLogger("resolveai")
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    dbmod.init_db()
+    if settings.seed_demo_data:
+        from .seed import seed
+        with dbmod.SessionLocal() as session:
+            seed(session)
+    yield
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="ResolveAI API", version="1.0.0",
+    app = FastAPI(title="ResolveAI API", version="1.0.0", lifespan=lifespan,
                   description="Autonomous AI product & engineering agent – CredResolve assignment")
     app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_credentials=True,
                        allow_methods=["*"], allow_headers=["*"])
@@ -38,14 +49,6 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status": "ok", "llm": provider_status()}
-
-    @app.on_event("startup")
-    def startup():
-        dbmod.init_db()
-        if settings.seed_demo_data:
-            from .seed import seed
-            with dbmod.SessionLocal() as session:
-                seed(session)
 
     return app
 

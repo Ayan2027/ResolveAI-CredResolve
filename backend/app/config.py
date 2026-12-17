@@ -58,7 +58,7 @@ settings = Settings()
 DEFAULT_RUNTIME_SETTINGS = {
     "require_approval_for_sandbox_patch": True,
     "max_fix_attempts": 3,
-    "duplicate_similarity_threshold": 0.62,
+    "duplicate_similarity_threshold": 0.5,
     "knowledge_top_k": 5,
     "auto_start_investigation": True,
 }

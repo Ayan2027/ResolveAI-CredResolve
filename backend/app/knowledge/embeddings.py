@@ -28,6 +28,8 @@ SYNONYMS = {
     "pm": "evening", "night": "evening", "evenings": "evening", "7pm": "evening",
     "leaderboard": "leaderboard", "ranking": "leaderboard", "customers": "customer", "borrowers": "customer",
     "borrower": "customer", "mobile": "call", "masked": "mask", "masking": "mask", "hide": "mask",
+    "receiv": "deliver", "received": "deliver", "sent": "deliver", "send": "deliver", "reach": "deliver",
+    "reminder": "message", "notification": "message", "notif": "message",
 }
 
 

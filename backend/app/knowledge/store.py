@@ -64,7 +64,8 @@ def search(db: Session, query: str, *, kinds: list[str] | None = None, top_k: in
     for item in db.scalars(stmt):
         if not include_outdated and item.status == "outdated":
             continue
-        score = cosine(qvec, item.embedding)
+        # Long documents dilute lexical vectors; the title is the distilled statement of the issue.
+        score = max(cosine(qvec, item.embedding), 0.95 * cosine(qvec, get_embedder().embed(item.title.split(":", 1)[-1])))
         if score >= min_score:
             scored.append((score, item))
     scored.sort(key=lambda x: x[0], reverse=True)

@@ -111,6 +111,10 @@ def start(db: Session, req: Request, provider) -> Investigation:
 def _unsupported(db: Session, req: Request, inv: Investigation) -> None:
     hits = store.search(db, req.description, kinds=["resolved_issue", "product_doc", "business_rule"], top_k=3)
     _step(inv, "evidence", "Searched knowledge base", "; ".join(f"{h['title']} ({h['score']})" for h in hits) or "no matches")
+    for line in gathering.summary_lines(req.context, req.context.get("profile", "generic_bug")):
+        _finding(inv, f"Reported: {line}", kind="comparison")
+    for h in hits[:2]:
+        _finding(inv, f"Possibly related knowledge: '{h['title']}' (similarity {h['score']}, {h['trust']})", kind="rule")
     inv.status = "escalated"
     inv.conclusion = (f"There is no authorised integration for '{inv.component or 'this area'}' in this environment, "
                       "so I cannot inspect its logs, APIs, data or code. I have not guessed a root cause.")
