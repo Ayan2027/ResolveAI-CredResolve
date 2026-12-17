@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:17:12+00:00",
+  "generated_at": "2026-12-17T09:30:38+00:00",
   "provider": {
     "provider": "mock",
     "model": "deterministic-policy-v1",
@@ -7,7 +7,7 @@
     "available": true,
     "configured": "mock"
   },
-  "duration_s": 28.2,
+  "duration_s": 24.1,
   "summary": {
     "classification_accuracy": {
       "passed": 22,
@@ -392,32 +392,32 @@
         {
           "id": "RC1",
           "passed": true,
-          "detail": "15 calls, 0 failed, missing [], avg 160 ms"
+          "detail": "15 calls, 0 failed, missing [], avg 117 ms"
         },
         {
           "id": "RC2",
           "passed": true,
-          "detail": "14 calls, 0 failed, missing [], avg 162 ms"
+          "detail": "14 calls, 0 failed, missing [], avg 125 ms"
         },
         {
           "id": "RC3",
           "passed": true,
-          "detail": "8 calls, 0 failed, missing [], avg 246 ms"
+          "detail": "8 calls, 0 failed, missing [], avg 188 ms"
         },
         {
           "id": "RC4",
           "passed": true,
-          "detail": "8 calls, 0 failed, missing [], avg 286 ms"
+          "detail": "8 calls, 0 failed, missing [], avg 199 ms"
         },
         {
           "id": "RC5",
           "passed": true,
-          "detail": "20 calls, 0 failed, missing [], avg 88 ms"
+          "detail": "20 calls, 0 failed, missing [], avg 81 ms"
         },
         {
           "id": "TF2",
           "passed": true,
-          "detail": "15 calls, 0 failed, missing [], avg 104 ms"
+          "detail": "15 calls, 0 failed, missing [], avg 94 ms"
         }
       ],
       "passed": 6,

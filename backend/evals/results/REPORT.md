@@ -1,6 +1,6 @@
-# Evaluation results (generated 2026-12-17T09:17:12+00:00)
+# Evaluation results (generated 2026-12-17T09:30:38+00:00)
 
-Provider: `mock` (deterministic-policy-v1). Run time 28.2 s.
+Provider: `mock` (deterministic-policy-v1). Run time 24.1 s.
 
 | Metric | Passed | Total | Score | Extra |
 |---|---|---|---|---|
@@ -90,12 +90,12 @@ Confusion (expected → predicted counts): `{"bug": {"bug": 8}, "duplicate": {"d
 
 ## tool_execution
 
-- PASS `RC1` – 15 calls, 0 failed, missing [], avg 160 ms
-- PASS `RC2` – 14 calls, 0 failed, missing [], avg 162 ms
-- PASS `RC3` – 8 calls, 0 failed, missing [], avg 246 ms
-- PASS `RC4` – 8 calls, 0 failed, missing [], avg 286 ms
-- PASS `RC5` – 20 calls, 0 failed, missing [], avg 88 ms
-- PASS `TF2` – 15 calls, 0 failed, missing [], avg 104 ms
+- PASS `RC1` – 15 calls, 0 failed, missing [], avg 117 ms
+- PASS `RC2` – 14 calls, 0 failed, missing [], avg 125 ms
+- PASS `RC3` – 8 calls, 0 failed, missing [], avg 188 ms
+- PASS `RC4` – 8 calls, 0 failed, missing [], avg 199 ms
+- PASS `RC5` – 20 calls, 0 failed, missing [], avg 81 ms
+- PASS `TF2` – 15 calls, 0 failed, missing [], avg 94 ms
 
 ## prd_completeness
 
