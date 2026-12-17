@@ -10,3 +10,4 @@ backend/var/
 *.db
 sandbox/collections_app/logs/app.log
 .DS_Store
+backend/evals/results/*.tmp
